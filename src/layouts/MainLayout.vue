@@ -29,6 +29,7 @@ import { captureException } from '@sentry/vue';
 import { Preloader } from 'src/utils/preloader';
 import RotateHint from 'components/RotateHint.vue';
 import { LANDSCAPE_TOUCH_QUERY } from 'src/utils/orientation';
+import { messages } from 'src/i18n';
 
 const isLoaded = ref(false);
 const $q = useQuasar();
@@ -62,12 +63,12 @@ onMounted(async () => {
   await preloader.loadAll().catch((e: Error) => {
     captureException(e, { tags: { stage: 'preload' } });
     $q.notify({
-      message: '網頁有新的內容，重新整理取得新版本',
+      message: messages.value.notify.newContent,
       timeout: 0,
       position: 'top',
       actions: [
         {
-          label: '重新整理',
+          label: messages.value.notify.reload,
           color: 'white',
           handler: () => {
             window.location.reload();

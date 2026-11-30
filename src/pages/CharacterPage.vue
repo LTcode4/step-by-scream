@@ -19,8 +19,10 @@
     </div>
 
     <div class="relative flex h-full flex-col items-center px-6 pb-[8%] pt-[18%]">
-      <p class="anim-rise text-body tracking-[0.5em] text-white/60">CHOOSE YOUR HERO</p>
-      <h1 class="title anim-rise mt-2 text-title font-black tracking-[0.2em]">選擇角色</h1>
+      <p class="anim-rise text-body tracking-[0.5em] text-white/60">{{ t.character.eyebrow }}</p>
+      <h1 class="title anim-rise mt-2 text-title font-black tracking-[0.2em]">
+        {{ t.character.title }}
+      </h1>
 
       <div
         class="mt-[14%] flex w-full max-w-[22rem] justify-center gap-4"
@@ -41,7 +43,7 @@
             <PixelArt :name="c.id" class="portrait anim-blink anim-glow h-full" />
           </div>
           <span class="portrait-shadow mt-1" />
-          <span class="mt-2 text-title font-black tracking-widest">{{ c.label }}</span>
+          <span class="mt-2 text-title font-black tracking-widest">{{ t.character[c.id] }}</span>
         </button>
       </div>
       <div class="mt-auto flex w-full flex-col items-center gap-3">
@@ -49,10 +51,10 @@
           class="go-btn w-60 max-w-full border-2 border-pumpkin bg-pumpkin py-3 text-title font-black tracking-[0.3em] text-black disabled:border-white/60 disabled:bg-black disabled:!text-white/60"
           :disabled="!selected"
           @click="start">
-          {{ selected ? '出發' : '請選擇角色' }}
+          {{ selected ? t.character.go : t.character.pick }}
         </button>
         <button class="text-body text-white/60 underline underline-offset-4" @click="goHome">
-          ‹ 返回
+          {{ t.character.back }}
         </button>
       </div>
     </div>
@@ -67,11 +69,9 @@ import PixelArt from 'components/PixelArt.vue';
 import type { CharacterKind } from 'src/game/builders';
 import { sound } from 'src/game/sound';
 import { useAppStore } from 'src/stores/app-store';
+import { useI18n } from 'src/i18n';
 
-const CHARACTERS: { id: CharacterKind; label: string }[] = [
-  { id: 'boy', label: '男生' },
-  { id: 'girl', label: '女生' },
-];
+const CHARACTERS: { id: CharacterKind }[] = [{ id: 'boy' }, { id: 'girl' }];
 
 const BATS = [
   { top: '74%', size: '9%', dur: '8s', delay: '-1s' },
@@ -80,6 +80,7 @@ const BATS = [
 ];
 
 const router = useRouter();
+const { t } = useI18n();
 const appStore = useAppStore();
 const selected = ref<CharacterKind | null>(appStore.character);
 

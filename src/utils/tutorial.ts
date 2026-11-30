@@ -1,5 +1,6 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import type { StairGame } from 'src/game/StairGame';
+import { messages } from 'src/i18n';
 
 export type TutorialAction = 'tap' | 'swipe-left' | 'swipe-right' | 'jump' | 'swipe-end';
 
@@ -19,15 +20,15 @@ export const TAP_TIMES = 1;
 const RULES_SCORE_MS = 2000;
 
 const STEPS = [
-  { id: 'tap', title: '上爬一階', text: '' },
-  { id: 'swipeUp', title: '快速上樓', text: '' },
-  { id: 'swipeDown', title: '倒退下樓', text: '' },
-  { id: 'candy', title: '', text: '' },
-  { id: 'pumpkin', title: '南瓜燈來了', text: '' },
-  { id: 'ghost', title: '勿碰', text: '' },
-  { id: 'rules', title: '其一為零，遊戲結束', text: '' },
-  { id: 'score', title: '計分', text: '' },
-  { id: 'done', title: '', text: '' },
+  { id: 'tap', text: '' },
+  { id: 'swipeUp', text: '' },
+  { id: 'swipeDown', text: '' },
+  { id: 'candy', text: '' },
+  { id: 'pumpkin', text: '' },
+  { id: 'ghost', text: '' },
+  { id: 'rules', text: '' },
+  { id: 'score', text: '' },
+  { id: 'done', text: '' },
 ] as const;
 type StepId = (typeof STEPS)[number]['id'];
 
@@ -69,11 +70,12 @@ export function useTutorial(props: TutorialProps, emit: TutorialEmit) {
     };
   });
   const title = computed(() => {
-    if (step.value.id === 'pumpkin' && phase.value === 'jump') return '快按跳';
+    const m = messages.value.tutorial;
+    if (step.value.id === 'pumpkin' && phase.value === 'jump') return m.jumpNow;
     if (candyPicked.value) return '';
-    if (step.value.id === 'ghost' && phase.value === 'go') return '幽靈消失，快通過';
-    if (step.value.id === 'candy' && phase.value === 'go') return '快撿糖果';
-    return step.value.title;
+    if (step.value.id === 'ghost' && phase.value === 'go') return m.ghostGone;
+    if (step.value.id === 'candy' && phase.value === 'go') return m.grabCandy;
+    return m.steps[step.value.id] ?? '';
   });
   const text = computed(() => step.value.text);
   const dim = computed(() => step.value.id === 'pumpkin' && phase.value === 'approach');

@@ -23,9 +23,11 @@
     <div
       v-if="!tutorialOpen && (status === 'loading' || status === 'ready')"
       class="pointer-events-none absolute inset-x-0 top-[15%] flex flex-col items-center text-center">
-      <p v-if="status === 'loading'" class="animate-pulse text-body tracking-widest">載入中…</p>
+      <p v-if="status === 'loading'" class="animate-pulse text-body tracking-widest">
+        {{ t.game.loading }}
+      </p>
       <template v-else>
-        <p class="start-hint text-title font-black tracking-[0.3em]">點擊開始</p>
+        <p class="start-hint text-title font-black tracking-[0.3em]">{{ t.game.tapToStart }}</p>
         <GestureHint type="tap" class="-mt-2 scale-75" />
       </template>
     </div>
@@ -34,7 +36,7 @@
       v-if="status === 'playing' || status === 'ready'"
       class="jump-btn absolute bottom-[6%] left-5 flex h-20 w-20 flex-col items-center justify-center rounded-full border-2 border-white bg-black/60 text-white active:bg-white active:text-black"
       :class="{ 'jump-pulse': pumpkinNear && tutorialOpen, 'z-40': highlightJump }"
-      aria-label="跳躍"
+      :aria-label="t.game.jump"
       @pointerdown.stop.prevent="onJump">
       <PixelArt name="jump" class="h-9 w-10" />
     </button>
@@ -73,8 +75,10 @@ import { sound } from 'src/game/sound';
 import { useLandscapeTouch } from 'src/utils/orientation';
 import { useStairGameSession } from 'src/utils/stairGameSession';
 import { useSwipe } from 'src/utils/swipe';
+import { useI18n } from 'src/i18n';
 
 const appStore = useAppStore();
+const { t } = useI18n();
 
 const stageRef = ref<HTMLDivElement>();
 const tutorialRef = ref<InstanceType<typeof TutorialOverlay>>();

@@ -12,11 +12,11 @@
       <CandleLight class="relative" :size="0.95" />
     </div>
     <div class="flex flex-col items-center px-6 pb-8 pt-[4.5rem] text-center">
-      <p class="text-title font-black tracking-widest">準備好了嗎</p>
+      <p class="text-title font-black tracking-widest">{{ t.tutorial.ready }}</p>
       <button
         class="mt-5 w-full border-2 border-pumpkin bg-pumpkin py-2.5 text-title font-black text-black"
         @click="emit('start')">
-        開始遊戲
+        {{ t.common.start }}
       </button>
     </div>
   </DropDialog>
@@ -27,7 +27,9 @@ import DropDialog from 'components/DropDialog.vue';
 import CandleLight from 'components/CandleLight.vue';
 import CobWeb from 'components/CobWeb.vue';
 import PixelArt from 'components/PixelArt.vue';
+import { useI18n } from 'src/i18n';
 
 defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{ (e: 'start'): void }>();
+const { t } = useI18n();
 </script>

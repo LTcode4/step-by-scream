@@ -21,7 +21,7 @@
         class="pointer-events-auto border-2 border-white px-3 py-1 text-body font-bold"
         @pointerdown.stop
         @click="finish">
-        略過 ›
+        {{ t.tutorial.skip }}
       </button>
     </div>
 
@@ -60,10 +60,12 @@
       <p v-if="text" class="mt-2 text-body leading-relaxed text-white/60">{{ text }}</p>
       <div v-if="step.id === 'score'" class="mt-4 inline-flex flex-col gap-2 text-left">
         <p class="flex items-center gap-3 text-title font-black">
-          <PixelArt name="stairs" class="w-8" />每一階<span class="text-pumpkin">+1 分</span>
+          <PixelArt name="stairs" class="w-8" />{{ t.tutorial.perStep }}
+          <span class="text-pumpkin">{{ t.tutorial.points(1) }}</span>
         </p>
         <p class="flex items-center gap-3 text-title font-black">
-          <PixelArt name="candy" class="w-8" />糖果<span class="text-pumpkin">+5 分</span>
+          <PixelArt name="candy" class="w-8" />{{ t.tutorial.candy }}
+          <span class="text-pumpkin">{{ t.tutorial.points(5) }}</span>
         </p>
       </div>
       <p
@@ -89,8 +91,10 @@ import PixelArt from 'components/PixelArt.vue';
 import TutorialDoneDialog from 'components/TutorialDoneDialog.vue';
 import { CANDY_FUEL, type StairGame } from 'src/game/StairGame';
 import { TAP_TIMES, useTutorial } from 'src/utils/tutorial';
+import { useI18n } from 'src/i18n';
 
 const CANDY_FUEL_PERCENT = Math.round(CANDY_FUEL * 100);
+const { t } = useI18n();
 
 const props = defineProps<{ modelValue: boolean; game?: StairGame }>();
 const emit = defineEmits<{

@@ -4,7 +4,8 @@ import { captureException } from '@sentry/vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useAppStore } from 'src/stores/app-store';
 import { GameEvents, GameResult, StairGame } from 'src/game/StairGame';
-import { TIER_LABEL, detectQuality } from 'src/game/quality';
+import { detectQuality } from 'src/game/quality';
+import { messages } from 'src/i18n';
 import { sound } from 'src/game/sound';
 import { track } from 'src/utils/track';
 
@@ -93,7 +94,8 @@ export function useStairGameSession(
       trackGameOver(result, character());
     },
     onQualityChange: (s) => {
-      qualityToast.value = `偵測到效能不足，已自動降低畫質（${TIER_LABEL[s.tier]}）`;
+      const g = messages.value.game;
+      qualityToast.value = g.qualityLowered(g.tiers[s.tier]);
       window.clearTimeout(toastTimer);
       toastTimer = window.setTimeout(() => {
         qualityToast.value = '';
@@ -136,7 +138,7 @@ export function useStairGameSession(
         tags: { stage: 'game-init', webgl2: String(appStore.webgl2) },
         extra: { quality: appStore.quality },
       });
-      errorMessage.value = '此裝置無法啟動 3D 繪圖（需要 WebGL2），請更新瀏覽器後再試。';
+      errorMessage.value = messages.value.game.webglError;
     }
   });
 
