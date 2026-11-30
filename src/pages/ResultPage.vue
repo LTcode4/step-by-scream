@@ -65,12 +65,12 @@
         <button
           class="btn flex-1 border-2 border-white py-2.5 text-title font-bold"
           @click="goHome">
-          回首頁
+          {{ t.common.home }}
         </button>
         <button
           class="btn btn-main flex-1 border-2 border-pumpkin bg-pumpkin py-2.5 text-title font-black text-black"
           @click="retry">
-          再玩一次
+          {{ t.result.retry }}
         </button>
       </div>
     </div>
@@ -81,7 +81,7 @@
         <button
           class="btn btn-main mt-5 w-full border-2 border-pumpkin bg-pumpkin py-2.5 text-title font-black text-black"
           @click="showLandmark = false">
-          太厲害了
+          {{ t.result.awesome }}
         </button>
       </div>
     </DropDialog>
@@ -99,8 +99,10 @@ import { LANDMARKS } from 'components/landmarkArts';
 import PixelArt from 'components/PixelArt.vue';
 import type { PixelArtName } from 'components/PixelArt.vue';
 import { useAppStore } from 'src/stores/app-store';
+import { useI18n } from 'src/i18n';
 
 const router = useRouter();
+const { t } = useI18n();
 const appStore = useAppStore();
 const result = computed(() => appStore.lastResult);
 const hero = computed(() => appStore.character ?? 'boy');
@@ -112,16 +114,13 @@ const BATS = [
 if (!appStore.lastResult) router.replace({ name: 'HomePage' });
 
 const headline = computed(() =>
-  result.value?.reason === 'lantern' ? '提燈熄滅了…' : '被嚇壞了！',
+  result.value?.reason === 'lantern' ? t.value.result.lanternOut : t.value.result.scared,
 );
 
 const rank = computed(() => {
   const score = result.value?.score ?? 0;
-  if (score >= 300) return '步步驚魂之王';
-  if (score >= 180) return '午夜捉鬼達人';
-  if (score >= 100) return '勇敢的夜行者';
-  if (score >= 40) return '提燈小探險家';
-  return '膽小的南瓜頭';
+  const index = [300, 180, 100, 40].findIndex((min) => score >= min);
+  return t.value.result.ranks[index === -1 ? 4 : index];
 });
 
 function formatTime(sec: number) {
@@ -132,12 +131,13 @@ function formatTime(sec: number) {
 const stats = computed<{ icon: PixelArtName; label: string; value: string | number }[]>(() => {
   const r = result.value;
   if (!r) return [];
+  const l = t.value.result.stats;
   return [
-    { icon: 'stairs', label: '爬了幾階', value: r.steps },
-    { icon: 'candy', label: '糖果', value: r.candies },
-    { icon: 'ghost', label: '通過幽靈', value: r.ghostsPassed },
-    { icon: 'pumpkin', label: '閃過南瓜燈', value: r.pumpkinsDodged },
-    { icon: 'lantern', label: '遊玩時間', value: formatTime(r.time) },
+    { icon: 'stairs', label: l.steps, value: r.steps },
+    { icon: 'candy', label: l.candies, value: r.candies },
+    { icon: 'ghost', label: l.ghosts, value: r.ghostsPassed },
+    { icon: 'pumpkin', label: l.pumpkins, value: r.pumpkinsDodged },
+    { icon: 'lantern', label: l.time, value: formatTime(r.time) },
   ];
 });
 
@@ -154,9 +154,9 @@ onMounted(() => {
   const start = performance.now();
   const duration = Math.min(1600, 400 + target * 6);
   const tick = (now: number) => {
-    const t = Math.min(1, (now - start) / duration);
-    shownScore.value = Math.round(target * (1 - (1 - t) ** 3));
-    if (t < 1) raf = requestAnimationFrame(tick);
+    const p = Math.min(1, (now - start) / duration);
+    shownScore.value = Math.round(target * (1 - (1 - p) ** 3));
+    if (p < 1) raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
   if (landmark.value) {

@@ -15,12 +15,6 @@ const PRESETS: Record<QualityTier, Omit<QualitySettings, 'tier'>> = {
   low: { pixelSize: 3.2, visibleSteps: 26, decorCount: 6, dustCount: 0, fpsCap: 30 },
 };
 
-export const TIER_LABEL: Record<QualityTier, string> = {
-  high: '高',
-  mid: '中',
-  low: '低',
-};
-
 interface NavigatorExt extends Navigator {
   deviceMemory?: number;
 }

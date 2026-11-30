@@ -24,12 +24,12 @@
         <span>4</span>
       </h1>
 
-      <p class="text-body text-white/60">迷路了…這一層樓梯不存在</p>
+      <p class="text-body text-white/60">{{ t.notFound }}</p>
 
       <router-link
         :to="{ name: 'HomePage' }"
         class="home-btn border-2 border-pumpkin bg-pumpkin px-8 py-2.5 text-title font-black text-black">
-        回首頁
+        {{ t.common.home }}
       </router-link>
     </div>
   </q-page>
@@ -38,6 +38,9 @@
 <script setup lang="ts">
 import CobWeb from 'components/CobWeb.vue';
 import PixelArt from 'components/PixelArt.vue';
+import { useI18n } from 'src/i18n';
+
+const { t } = useI18n();
 
 const BATS = [
   { top: '16%', size: '9%', dur: '9s', delay: '-2s' },

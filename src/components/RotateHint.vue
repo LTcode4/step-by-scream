@@ -8,7 +8,7 @@
           <PixelArt name="pumpkin" class="anim-glow w-[70%]" />
         </div>
       </div>
-      <p class="text-title font-black tracking-widest">請轉成直的玩</p>
+      <p class="text-title font-black tracking-widest">{{ t.rotate }}</p>
     </div>
   </div>
 </template>
@@ -16,6 +16,8 @@
 <script setup lang="ts">
 import PixelArt from 'components/PixelArt.vue';
 import { useLandscapeTouch } from 'src/utils/orientation';
+import { useI18n } from 'src/i18n';
 
 const landscape = useLandscapeTouch();
+const { t } = useI18n();
 </script>

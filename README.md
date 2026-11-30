@@ -82,6 +82,7 @@ src/
 │   └── quality.ts     # 依裝置效能自動調整畫質
 ├── pages/         # 首頁、角色選擇、遊戲、結果、404
 ├── components/    # HUD、教學、跳窗、像素圖、地標彩蛋等
+├── i18n/          # 中英文案（zh.ts / en.ts），依網址 /en/ 切換
 ├── utils/         # 遊戲 session、滑動手勢、教學流程、埋點、預載
 ├── stores/        # Pinia：角色、上一場結果、教學是否看過、畫質
 ├── layouts/       # MainLayout：預載資源、依畫面大小縮放字級
@@ -93,5 +94,6 @@ src/
 - **難度調整**：數值集中在 `src/game/StairGame.ts` 開頭的常數（`TIER_AT`、`FUEL_DURATION`、`GHOST_*`、`PUMPKIN_*`、`CANDY_*` 等）與 `src/game/hazards.ts`。完整說明在 `document/遊戲機制說明.md`（本機文件，未納入 git），調整數值時請一併更新。
 - **部署後舊頁面**：`src/boot/chunk-reload.ts` 會在動態載入頁面失敗（舊版 chunk 已不存在）時自動重新整理一次，10 秒內不重複。
 - **App 內建瀏覽器**：`src/boot/touch-guard.ts` 擋掉原生 `touchmove`，並讓 document 停在捲動中段，避免 Threads / Instagram 內建瀏覽器下滑時把網頁關掉。從螢幕左邊緣滑動是 App 原生手勢，網頁擋不了。
+- **多語系**：網址前綴 `/en/` 為英文版（如 `/en/game`），無前綴為中文版。路由外層是 `/:locale(en)?`，用 `name` 導頁會自動沿用目前語系；文案集中在 `src/i18n/`，新增文字時兩個檔案都要補。首頁按鈕可切換語系。
 - **埋點事件**：`level_start`、`level_end`、`post_score`（`src/utils/track.ts`）。
 - **程式風格**：`.vue` 檔維持 200 行內，過長就拆出 composable / 子元件 / 資料檔；程式碼不寫註解。

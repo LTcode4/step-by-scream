@@ -52,9 +52,9 @@
     </div>
     <span class="landmark-ground w-full" />
     <p class="landmark-text mt-4 text-title font-black leading-snug">
-      您已到達{{ landmark.prefix }}<br />
-      <span class="text-pumpkin">{{ landmark.name }}</span>
-      高度
+      {{ t.landmark.before }}{{ place.prefix }}<br />
+      <span class="text-pumpkin">{{ place.name }}</span>
+      {{ t.landmark.after }}
     </p>
   </div>
 </template>
@@ -66,8 +66,10 @@ import CobWeb from 'components/CobWeb.vue';
 import PixelArt from 'components/PixelArt.vue';
 import { LANDMARKS } from 'components/landmarkArts';
 import type { LandmarkKind } from 'components/landmarkArts';
+import { useI18n } from 'src/i18n';
 
 const props = defineProps<{ kind: LandmarkKind }>();
+const { t } = useI18n();
 
 const BATS = [
   { top: '12%', size: '9%', dur: '6s', delay: '-1s' },
@@ -79,4 +81,5 @@ const landmark = computed(
   () => LANDMARKS.find((l) => l.kind === props.kind) ?? LANDMARKS[LANDMARKS.length - 1],
 );
 const art = computed(() => landmark.value.art());
+const place = computed(() => t.value.landmark.places[landmark.value.kind]);
 </script>

@@ -25,8 +25,6 @@ export interface LandmarkArt {
 export interface Landmark {
   kind: LandmarkKind;
   steps: number;
-  name: string;
-  prefix?: string;
   sceneHeight: number;
   art: () => LandmarkArt;
 }
@@ -265,18 +263,11 @@ function skytree(scene: number): LandmarkArt {
 }
 
 export const LANDMARKS: Landmark[] = [
-  {
-    kind: 'burj',
-    steps: 2909,
-    name: '杜拜 哈里發塔',
-    prefix: '世界第一高建築：',
-    sceneHeight: 17,
-    art: burj,
-  },
-  { kind: 'skytree', steps: 2523, name: '東京晴空塔', sceneHeight: 17, art: () => skytree(17) },
-  { kind: 'taipei101', steps: 2046, name: '台北101', sceneHeight: 15, art: taipei101 },
-  { kind: 'eiffel', steps: 1665, name: '巴黎 艾菲爾鐵塔', sceneHeight: 15, art: () => eiffel(15) },
-  { kind: 'pyramid', steps: 560, name: '埃及 胡夫金字塔', sceneHeight: 12, art: () => pyramid(12) },
-  { kind: 'liberty', steps: 377, name: '紐約 自由女神像', sceneHeight: 13, art: () => liberty(13) },
-  { kind: 'pisa', steps: 294, name: '義大利 比薩斜塔', sceneHeight: 12, art: () => pisa(12) },
+  { kind: 'burj', steps: 2909, sceneHeight: 17, art: burj },
+  { kind: 'skytree', steps: 2523, sceneHeight: 17, art: () => skytree(17) },
+  { kind: 'taipei101', steps: 2046, sceneHeight: 15, art: taipei101 },
+  { kind: 'eiffel', steps: 1665, sceneHeight: 15, art: () => eiffel(15) },
+  { kind: 'pyramid', steps: 560, sceneHeight: 12, art: () => pyramid(12) },
+  { kind: 'liberty', steps: 377, sceneHeight: 13, art: () => liberty(13) },
+  { kind: 'pisa', steps: 294, sceneHeight: 12, art: () => pisa(12) },
 ];

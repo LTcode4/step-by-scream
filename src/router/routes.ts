@@ -3,7 +3,7 @@ import { useAppStore } from 'src/stores/app-store';
 
 const routes: RouteRecordRaw[] = [
   {
-    path: '/',
+    path: '/:locale(en)?',
     component: () => import('layouts/MainLayout.vue'),
     children: [
       {

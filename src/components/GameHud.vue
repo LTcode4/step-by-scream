@@ -25,10 +25,10 @@
       <button
         v-if="showTutorial"
         class="pointer-events-auto border border-white/60 bg-black/60 px-2.5 py-1 text-body font-bold"
-        aria-label="教學模式"
+        :aria-label="t.game.tutorialMode"
         @pointerdown.stop
         @click="emit('open-tutorial')">
-        教學
+        {{ t.game.tutorial }}
       </button>
     </div>
   </div>
@@ -36,6 +36,7 @@
 
 <script setup lang="ts">
 import PixelArt from 'components/PixelArt.vue';
+import { useI18n } from 'src/i18n';
 
 defineProps<{
   hearts: number;
@@ -45,4 +46,5 @@ defineProps<{
   showTutorial: boolean;
 }>();
 const emit = defineEmits<{ (e: 'open-tutorial'): void }>();
+const { t } = useI18n();
 </script>

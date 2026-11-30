@@ -38,7 +38,19 @@
     <div class="relative flex h-full flex-col items-center justify-between px-6 pb-[8%] pt-[38%]">
       <div class="flex flex-col items-center">
         <p class="anim-rise text-body tracking-[0.5em] text-white/60">HALLOWEEN NIGHT</p>
-        <h1 class="title mt-3 flex font-black leading-none" aria-label="步步驚魂">
+        <h1
+          v-if="locale === 'en'"
+          class="title title-en font-creep mt-3 text-center leading-none"
+          aria-label="Step by Scream">
+          <span
+            v-for="(w, i) in EN_TITLE"
+            :key="w"
+            class="title-char"
+            :style="{ animationDelay: `${i * 0.53}s` }">
+            {{ w }}
+          </span>
+        </h1>
+        <h1 v-else class="title mt-3 flex font-black leading-none" aria-label="步步驚魂">
           <span
             v-for="(ch, i) in TITLE"
             :key="i"
@@ -56,12 +68,12 @@
             </span>
           </span>
         </h1>
-        <p class="subtitle font-creep mt-9 text-pumpkin">Step by Scream</p>
+        <p v-if="locale !== 'en'" class="subtitle font-creep mt-9 text-pumpkin">Step by Scream</p>
         <p v-if="unsupported" class="mt-4 text-body text-pumpkin">
-          此瀏覽器不支援 WebGL2，請更新系統或改用其他瀏覽器
+          {{ t.home.unsupported }}
         </p>
         <p v-else class="tagline mt-4 text-body tracking-widest text-white/60">
-          提著燈，一步一步往上爬…
+          {{ t.home.tagline }}
         </p>
       </div>
 
@@ -70,8 +82,14 @@
           class="start-btn w-60 max-w-full border-2 border-pumpkin bg-pumpkin py-3 text-title font-black tracking-[0.3em] text-black disabled:opacity-60"
           :disabled="unsupported"
           @click="startGame">
-          開始遊戲
+          {{ t.common.start }}
         </button>
+        <router-link
+          :to="switchTo"
+          replace
+          class="text-body text-white/60 underline underline-offset-4">
+          {{ t.common.switchLang }}
+        </router-link>
       </div>
     </div>
   </q-page>
@@ -85,8 +103,10 @@ import PixelArt from 'components/PixelArt.vue';
 import { useAppStore } from 'src/stores/app-store';
 import { detectQuality } from 'src/game/quality';
 import { sound } from 'src/game/sound';
+import { useI18n } from 'src/i18n';
 
 const TITLE = ['步', '步', '驚', '魂'];
+const EN_TITLE = ['Step by', 'Scream'];
 const DRIPS = [
   { x: 0.913, y: 0.495, delay: 0 },
   { x: 0.913, y: 0.495, delay: 1.7 },
@@ -106,6 +126,7 @@ const BATS = [
 
 const router = useRouter();
 const appStore = useAppStore();
+const { t, locale } = useI18n();
 
 if (!appStore.quality) {
   const result = detectQuality();
@@ -113,6 +134,11 @@ if (!appStore.quality) {
   appStore.webgl2 = result.webgl2;
 }
 const unsupported = computed(() => !appStore.webgl2);
+const switchTo = computed(() => ({
+  name: 'HomePage',
+  params: { locale: locale.value === 'en' ? '' : 'en' },
+  query: router.currentRoute.value.query,
+}));
 
 function startGame() {
   sound.unlock();
