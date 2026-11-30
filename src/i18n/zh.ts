@@ -69,6 +69,7 @@ const zh = {
       time: '遊玩時間',
     },
     retry: '再玩一次',
+    moreGames: '更多遊戲',
     awesome: '太厲害了',
   },
   landmark: {
