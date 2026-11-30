@@ -61,17 +61,20 @@
         </div>
       </div>
 
-      <div class="mt-auto flex w-full max-w-[20rem] gap-3 pt-3">
-        <button
-          class="btn flex-1 border-2 border-white py-2.5 text-title font-bold"
-          @click="goHome">
+      <div class="mt-auto flex w-full max-w-[20rem] gap-2 pt-3">
+        <button class="btn flex-1 border-2 border-white py-3 text-body font-bold" @click="goHome">
           {{ t.common.home }}
         </button>
         <button
-          class="btn btn-main flex-1 border-2 border-pumpkin bg-pumpkin py-2.5 text-title font-black text-black"
+          class="btn btn-main flex-1 border-2 border-pumpkin bg-pumpkin py-3 text-body font-black text-black"
           @click="retry">
           {{ t.result.retry }}
         </button>
+        <a
+          class="btn flex-1 border-2 border-pumpkin py-3 text-center text-body font-bold text-pumpkin"
+          :href="moreGamesUrl">
+          {{ t.result.moreGames }}
+        </a>
       </div>
     </div>
 
@@ -102,7 +105,12 @@ import { useAppStore } from 'src/stores/app-store';
 import { useI18n } from 'src/i18n';
 
 const router = useRouter();
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const moreGamesUrl = computed(() =>
+  locale.value === 'en'
+    ? 'https://pocket-fest.web-interactive.org/en'
+    : 'https://pocket-fest.web-interactive.org/',
+);
 const appStore = useAppStore();
 const result = computed(() => appStore.lastResult);
 const hero = computed(() => appStore.character ?? 'boy');

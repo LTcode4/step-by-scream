@@ -75,6 +75,7 @@ const en: Messages = {
       time: 'Time',
     },
     retry: 'Play again',
+    moreGames: 'More games',
     awesome: 'Awesome!',
   },
   landmark: {
