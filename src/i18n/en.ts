@@ -76,6 +76,8 @@ const en: Messages = {
     },
     retry: 'Play again',
     moreGames: 'More games',
+    share: 'Share',
+    shareText: 'Climb the endless Halloween staircase — come play Step by Scream!',
     awesome: 'Awesome!',
   },
   landmark: {
