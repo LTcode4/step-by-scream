@@ -1,18 +1,18 @@
 <template>
-  <div ref="rootEl" class="mt-auto flex w-full max-w-[20rem] flex-col gap-2 pt-3">
+  <div ref="rootEl" class="mt-auto flex w-full max-w-[20rem] flex-col gap-1.5 pt-3">
     <button
       v-if="canShare"
-      class="btn w-full border-2 border-white py-2.5 text-body font-bold"
+      class="btn w-full border-2 border-white py-1.5 text-body font-bold"
       @click="share">
       {{ t.result.share }}
     </button>
     <button
-      class="btn btn-main w-full border-2 border-pumpkin bg-pumpkin py-2.5 text-body font-black text-black"
+      class="btn btn-main w-full border-2 border-pumpkin bg-pumpkin py-1.5 text-body font-black text-black"
       @click="emit('retry')">
       {{ t.result.retry }}
     </button>
     <a
-      class="btn block w-full border-2 border-pumpkin py-2.5 text-center text-body font-bold text-pumpkin"
+      class="btn block w-full border-2 border-pumpkin py-1.5 text-center text-body font-bold text-pumpkin"
       :href="moreGamesUrl">
       {{ t.result.moreGames }}
     </a>
