@@ -12,6 +12,13 @@
       <PixelArt name="bat" class="anim-flap w-full" />
     </div>
 
+    <button
+      class="btn no-shot absolute left-3 top-3 z-10 p-2"
+      :aria-label="t.common.home"
+      @click="goHome">
+      <PixelArt name="home" class="block h-7 w-7" />
+    </button>
+
     <div class="relative flex h-full flex-col items-center px-5 pb-[6%] pt-[9%]">
       <div class="anim-rise flex flex-col items-center">
         <div class="relative h-14 w-12">
@@ -53,29 +60,17 @@
         <div
           v-for="(s, i) in stats"
           :key="s.label"
-          class="stat anim-rise flex w-[calc((100%-1rem)/3)] flex-col items-center border border-white/60 py-2"
+          class="stat anim-rise flex w-[calc((100%-1rem)/3)] flex-col items-center border border-white/60 py-1.5"
           :style="{ animationDelay: `${0.35 + i * 0.08}s` }">
-          <PixelArt :name="s.icon" class="h-4 w-5" />
-          <span class="mt-1 font-mono text-title font-bold leading-none">{{ s.value }}</span>
+          <div class="flex items-center gap-1.5">
+            <PixelArt :name="s.icon" class="h-4 w-5 shrink-0" />
+            <span class="font-mono text-title font-bold leading-none">{{ s.value }}</span>
+          </div>
           <span class="mt-1 text-body text-white/60">{{ s.label }}</span>
         </div>
       </div>
 
-      <div class="mt-auto flex w-full max-w-[20rem] gap-2 pt-3">
-        <button class="btn flex-1 border-2 border-white py-3 text-body font-bold" @click="goHome">
-          {{ t.common.home }}
-        </button>
-        <button
-          class="btn btn-main flex-1 border-2 border-pumpkin bg-pumpkin py-3 text-body font-black text-black"
-          @click="retry">
-          {{ t.result.retry }}
-        </button>
-        <a
-          class="btn flex-1 border-2 border-pumpkin py-3 text-center text-body font-bold text-pumpkin"
-          :href="moreGamesUrl">
-          {{ t.result.moreGames }}
-        </a>
-      </div>
+      <ResultActions :ready="scoreDone" @retry="retry" />
     </div>
 
     <DropDialog v-model="showLandmark" closable>
@@ -100,17 +95,13 @@ import DropDialog from 'components/DropDialog.vue';
 import LandmarkEgg from 'components/LandmarkEgg.vue';
 import { LANDMARKS } from 'components/landmarkArts';
 import PixelArt from 'components/PixelArt.vue';
+import ResultActions from 'components/ResultActions.vue';
 import type { PixelArtName } from 'components/PixelArt.vue';
 import { useAppStore } from 'src/stores/app-store';
 import { useI18n } from 'src/i18n';
 
 const router = useRouter();
-const { t, locale } = useI18n();
-const moreGamesUrl = computed(() =>
-  locale.value === 'en'
-    ? 'https://pocket-fest.web-interactive.org/en'
-    : 'https://pocket-fest.web-interactive.org/',
-);
+const { t } = useI18n();
 const appStore = useAppStore();
 const result = computed(() => appStore.lastResult);
 const hero = computed(() => appStore.character ?? 'boy');
@@ -155,6 +146,7 @@ const landmark = computed(
 const showLandmark = ref(false);
 
 const shownScore = ref(0);
+const scoreDone = ref(false);
 let raf = 0;
 let landmarkTimer = 0;
 onMounted(() => {
@@ -165,6 +157,7 @@ onMounted(() => {
     const p = Math.min(1, (now - start) / duration);
     shownScore.value = Math.round(target * (1 - (1 - p) ** 3));
     if (p < 1) raf = requestAnimationFrame(tick);
+    else scoreDone.value = true;
   };
   raf = requestAnimationFrame(tick);
   if (landmark.value) {

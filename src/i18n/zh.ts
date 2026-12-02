@@ -70,6 +70,8 @@ const zh = {
     },
     retry: '再玩一次',
     moreGames: '更多遊戲',
+    share: '分享',
+    shareText: '萬聖節螺旋無限樓梯，歡迎來玩步步驚魂！',
     awesome: '太厲害了',
   },
   landmark: {
