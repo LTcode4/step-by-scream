@@ -194,6 +194,8 @@ export class Pumpkin extends Hazard {
 
   settled = false;
 
+  private lastRel = NaN;
+
   constructor(parent: Object3D) {
     super(parent);
     const { group, roller, materials } = createPumpkinMesh();
@@ -206,6 +208,7 @@ export class Pumpkin extends Hazard {
     this.speed = 2.2;
     this.hitPlayer = false;
     this.settled = false;
+    this.lastRel = NaN;
   }
 
   setSpeed(speed: number) {
@@ -220,6 +223,7 @@ export class Pumpkin extends Hazard {
     this.speed = extra.speed as number;
     this.hitPlayer = extra.hitPlayer as boolean;
     this.settled = extra.settled as boolean;
+    this.lastRel = NaN;
   }
 
   update(dt: number) {
@@ -237,6 +241,13 @@ export class Pumpkin extends Hazard {
 
   dangerAt(step: number, airborne: boolean) {
     return !airborne && Math.abs(this.step - step) < PUMPKIN_HIT_RANGE;
+  }
+
+  crossedPlayer(step: number, airborne: boolean) {
+    const rel = this.step - step;
+    const crossed = this.lastRel * rel < 0;
+    this.lastRel = rel;
+    return crossed && !airborne;
   }
 }
 

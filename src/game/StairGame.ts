@@ -666,6 +666,10 @@ export class StairGame {
       if (!h.active) return;
       h.playerStep = this.step;
       const alive = h.update(dt);
+      if (h instanceof Pumpkin && h.crossedPlayer(this.step, airborne)) {
+        h.hitPlayer = true;
+        if (this.invuln <= 0) this.damage();
+      }
       const ghostPassed = h.kind === 'ghost' && this.step >= h.step + GHOST_PASS_STEPS;
       const passed = ghostPassed || (h.kind === 'candy' && this.step - h.step > 6);
       if (ghostPassed) {
