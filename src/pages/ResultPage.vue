@@ -56,15 +56,15 @@
       </div>
       <div class="ground w-[92%]" />
 
-      <div class="mt-3 flex w-full max-w-[24rem] flex-nowrap justify-center gap-1">
+      <div class="mt-3 flex w-full max-w-[20rem] flex-wrap justify-center gap-1.5">
         <div
           v-for="(s, i) in stats"
           :key="s.label"
-          class="stat anim-rise flex min-w-0 flex-auto flex-col items-center border border-white/60 px-1 py-1"
+          class="stat anim-rise flex w-[calc((100%-0.75rem)/3)] flex-col items-center border border-white/60 py-1"
           :style="{ animationDelay: `${0.35 + i * 0.08}s` }">
-          <div class="flex items-center gap-1">
-            <PixelArt :name="s.icon" class="h-3.5 w-4 shrink-0" />
-            <span class="font-mono text-body font-bold leading-none">{{ s.value }}</span>
+          <div class="flex flex-nowrap items-center gap-1.5">
+            <PixelArt :name="s.icon" class="h-4 w-5 shrink-0" />
+            <span class="font-mono text-title font-bold leading-none">{{ s.value }}</span>
           </div>
           <span class="mt-0.5 whitespace-nowrap text-body text-white/60">{{ s.label }}</span>
         </div>
