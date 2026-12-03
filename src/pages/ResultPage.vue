@@ -13,7 +13,8 @@
     </div>
 
     <button
-      class="btn no-shot absolute left-3 top-3 z-10 p-2"
+      data-no-shot
+      class="btn absolute left-3 top-3 z-10 p-2"
       :aria-label="t.common.home"
       @click="goHome">
       <PixelArt name="home" class="block h-7 w-7" />
@@ -70,7 +71,13 @@
         </div>
       </div>
 
-      <ResultActions :ready="scoreDone" @retry="retry" />
+      <ResultActions
+        :ready="scoreDone"
+        :score="result.score"
+        :steps="result.steps"
+        :rank="rank"
+        :landmark="landmark"
+        @retry="retry" />
     </div>
 
     <DropDialog v-model="showLandmark" closable>

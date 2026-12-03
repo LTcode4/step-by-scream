@@ -71,7 +71,12 @@ const zh = {
     retry: '再玩一次',
     moreGames: '更多遊戲',
     share: '分享',
-    shareText: '萬聖節螺旋無限樓梯，歡迎來玩步步驚魂！',
+    shareScore: (score: number) => `我在步步驚魂拿到 ${score} 分！`,
+    shareRank: (rank: string) => `👻 稱號：${rank}`,
+    shareLandmark: (name: string, steps: number) =>
+      `🏅 達成高度成就：爬到${name}的高度（${steps} 階）`,
+    shareSteps: (steps: number) => `🎃 一路爬了 ${steps} 階`,
+    shareInvite: '歡迎一起來玩，看你能爬多高 🦇',
     awesome: '太厲害了',
   },
   landmark: {
