@@ -77,7 +77,12 @@ const en: Messages = {
     retry: 'Play again',
     moreGames: 'More games',
     share: 'Share',
-    shareText: 'Climb the endless Halloween staircase — come play Step by Scream!',
+    shareScore: (score: number) => `I scored ${score} in Step by Scream!`,
+    shareRank: (rank: string) => `👻 Title: ${rank}`,
+    shareLandmark: (name: string, steps: number) =>
+      `🏅 Height achievement: climbed as high as ${name} (${steps} steps)`,
+    shareSteps: (steps: number) => `🎃 Climbed ${steps} steps`,
+    shareInvite: 'Come play and see how high you can climb 🦇',
     awesome: 'Awesome!',
   },
   landmark: {

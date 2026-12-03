@@ -1,8 +1,9 @@
 <template>
-  <div ref="rootEl" class="mt-auto flex w-full max-w-[20rem] flex-col gap-1.5 pt-3">
+  <div ref="rootEl" data-no-shot class="mt-auto flex w-full max-w-[20rem] flex-col gap-1.5 pt-3">
     <button
-      v-if="canShare"
+      v-if="shareable"
       class="btn w-full border-2 border-white py-1.5 text-body font-bold"
+      :disabled="sharing"
       @click="share">
       {{ t.result.share }}
     </button>
@@ -20,13 +21,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
+import type { LandmarkKind } from 'components/landmarkArts';
 import { useI18n } from 'src/i18n';
-import { captureShareImage } from 'src/utils/shareImage';
+import { canShareImage, captureTop, shareImage } from 'src/utils/share';
 
-const props = defineProps<{ ready: boolean }>();
+const props = defineProps<{
+  ready: boolean;
+  score: number;
+  steps: number;
+  rank: string;
+  landmark: LandmarkKind | null;
+}>();
 const emit = defineEmits<{ retry: [] }>();
+
+const SHOT_BOTTOM_PAD = 56;
 
 const router = useRouter();
 const { t, locale } = useI18n();
@@ -37,43 +47,63 @@ const moreGamesUrl = computed(() =>
 );
 
 const rootEl = ref<HTMLElement | null>(null);
-const canShare = ref(false);
-let shareFile: File | null = null;
+const shareable = ref(canShareImage());
+const sharing = ref(false);
+let shotPromise: Promise<File> | null = null;
 
-function shareText() {
-  const { href } = router.resolve({ name: 'HomePage' });
-  return `${t.value.result.shareText}\n${new URL(href, window.location.href).href}`;
-}
-
-onMounted(() => {
-  if (typeof navigator.share !== 'function') return;
-  canShare.value =
-    typeof navigator.canShare === 'function' ? navigator.canShare({ text: shareText() }) : true;
-});
-
-async function prepareImage() {
+async function takeShot() {
   const root = rootEl.value;
   const page = root?.closest<HTMLElement>('.page-result');
-  if (!root || !page || !canShare.value || typeof navigator.canShare !== 'function') return;
-  const cropHeight = root.getBoundingClientRect().top - page.getBoundingClientRect().top;
-  try {
-    const file = await captureShareImage(page, cropHeight);
-    if (navigator.canShare({ files: [file] })) shareFile = file;
-  } catch {
-    shareFile = null;
-  }
+  if (!root || !page) throw new Error('not ready');
+  const cutY =
+    root.getBoundingClientRect().top - page.getBoundingClientRect().top + SHOT_BOTTOM_PAD;
+  return captureTop(page, cutY, 'step-by-scream.png');
+}
+
+function prepareShot() {
+  if (!shareable.value || shotPromise) return;
+  const p = takeShot();
+  shotPromise = p;
+  p.catch(() => {
+    if (shotPromise === p) shotPromise = null;
+  });
 }
 
 watch(
   () => props.ready,
   (ready) => {
-    if (ready) prepareImage();
+    if (ready) prepareShot();
   },
-  { immediate: true },
 );
 
-function share() {
-  const data = { title: t.value.meta.title, text: shareText() };
-  navigator.share(shareFile ? { ...data, files: [shareFile] } : data).catch(() => undefined);
+function shareText() {
+  const r = t.value.result;
+  const name = props.landmark && t.value.landmark.places[props.landmark].name;
+  return [
+    r.shareScore(props.score),
+    r.shareRank(props.rank),
+    name ? r.shareLandmark(name, props.steps) : r.shareSteps(props.steps),
+    r.shareInvite,
+  ].join('\n');
+}
+
+function homeUrl() {
+  const { href } = router.resolve({ name: 'HomePage' });
+  return new URL(href, window.location.href).href;
+}
+
+async function share() {
+  if (sharing.value) return;
+  sharing.value = true;
+  try {
+    prepareShot();
+    if (!shotPromise) return;
+    const file = await shotPromise;
+    await shareImage(file, shareText(), homeUrl());
+  } catch {
+    shotPromise = null;
+  } finally {
+    sharing.value = false;
+  }
 }
 </script>
